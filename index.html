@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTV Home Screen - Verben</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #ffffff;
+            color: #232323;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        /* Contenedor del logo - FONDO OSCURO */
+        .logo-container {
+            background-color: #232323;
+            padding: 40px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .logo-header {
+            width: 220px;
+            height: auto;
+        }
+        
+        .logo-header svg {
+            width: 100%;
+            height: auto;
+            fill: #ffffff;
+        }
+        
+        .logo-header svg .cls-1 {
+            fill: #ffffff !important;
+        }
+        
+        /* Tipografía */
+        h1 {
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            font-size: 30px;
+            color: #232323;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            font-family: 'Prompt', sans-serif;
+            font-weight: 500;
+            font-size: 24px;
+            color: #232323;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 400;
+            font-size: 18px;
+            color: #232323;
+            margin-bottom: 16px;
+        }
+        
+        .small-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 200;
+            font-size: 14px;
+            color: #999999;
+            margin-top: 12px;
+        }
+        
+        /* Módulos con fondos de colores */
+        .section {
+            padding: 60px 40px;
+            margin: 0;
+        }
+        
+        .section-white {
+            background-color: #ffffff;
+        }
+        
+        .section-mint {
+            background-color: #5AFFC8;
+        }
+        
+        .section-dark {
+            background-color: #232323;
+            color: #ffffff;
+        }
+        
+        .section-dark h1,
+        .section-dark h2 {
+            color: #ffffff;
+        }
+        
+        .section-dark p,
+        .section-dark li {
+            color: #ffffff;
+        }
+        
+        .section-gray {
+            background-color: #f5f5f5;
+        }
+        
+        /* Sección 1 */
+        .section-1 {
+            padding: 60px 40px 60px 40px;
+            background-color: #232323;
+            color: #ffffff;
+            margin-top: 0;
+        }
+        
+        .section-1 h1 {
+            color: #ffffff;
+        }
+        
+        .section-1 p {
+            color: #ffffff;
+        }
+        
+        .impact-content {
+            max-width: 900px;
+            margin: 0 auto 20px auto;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 30px 0;
+        }
+        
+        .stat-item {
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #5AFFC8;
+            color: #ffffff;
+        }
+        
+        .stat-number {
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            color: #5AFFC8;
+            margin-bottom: 10px;
+        }
+        
+        .stat-text {
+            font-size: 16px;
+            color: #ffffff;
+        }
+        
+        /* Sección 2 - Grid de 3 columnas */
+        .section-2 {
+            background-color: #f5f5f5;
+            padding: 60px 40px;
+        }
+        
+        .section-2-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .card-premium {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .card-premium h3 {
+            font-family: 'Prompt', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            color: #5AFFC8;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        .card-content {
+            font-size: 14px;
+        }
+        
+        .card-content ul {
+            list-style: none;
+            margin: 10px 0;
+        }
+        
+        .card-content li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #232323;
+        }
+        
+        .card-content li:before {
+            content: "→ ";
+            color: #5AFFC8;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+        
+        /* Sección 3 - Comparativa lado a lado */
+        .section-3 {
+            background-color: #ffffff;
+            padding: 60px 40px;
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 40px;
+        }
+        
+        .comparison-block {
+            padding: 30px;
+            border-radius: 8px;
+        }
+        
+        .comparison-block-positive {
+            background-color: #e8fffb;
+            border-left: 5px solid #5AFFC8;
+        }
+        
+        .comparison-block-negative {
+            background-color: #f5f5f5;
+            border-left: 5px solid #999999;
+        }
+        
+        .comparison-block h3 {
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        .comparison-block-positive h3 {
+            color: #5AFFC8;
+        }
+        
+        .comparison-block-negative h3 {
+            color: #999999;
+        }
+        
+        .stat-box {
+            background-color: rgba(90, 255, 200, 0.1);
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 16px;
+            color: #232323;
+        }
+        
+        .comparison-block-negative .stat-box {
+            background-color: rgba(153, 153, 153, 0.1);
+        }
+        
+        .list-positive {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .list-positive li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            padding-left: 20px;
+        }
+        
+        .list-positive li:before {
+            content: "✓ ";
+            color: #5AFFC8;
+            font-weight: 700;
+            margin-right: 8px;
+            margin-left: -20px;
+        }
+        
+        .list-negative li:before {
+            content: "✗ ";
+            color: #999999;
+            font-weight: 700;
+            margin-right: 8px;
+            margin-left: -20px;
+        }
+        
+        .mental-state {
+            background-color: rgba(0,0,0,0.05);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        /* Sección 4 - Video */
+        .section-4 {
+            background-color: #232323;
+            color: #ffffff;
+            padding: 60px 40px;
+        }
+        
+        .section-4 h1 {
+            color: #ffffff;
+        }
+        
+        .section-4 p {
+            color: #ffffff;
+            max-width: 800px;
+            margin-bottom: 40px;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            background-color: #000000;
+            margin: 40px 0;
+        }
+        
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+        }
+        
+        /* Sección 5 - CTA */
+        .section-5 {
+            background-color: #5AFFC8;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .section-5 h2 {
+            color: #232323;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .cta-main {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 24px;
+            color: #232323;
+            margin-bottom: 15px;
+        }
+        
+        .cta-secondary {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 200;
+            font-size: 14px;
+            color: #232323;
+            margin: 10px 0;
+        }
+        
+        /* Sección Cierre */
+        .section-closing {
+            background-color: #ffffff;
+            padding: 80px 40px;
+            text-align: center;
+        }
+        
+        .closing-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 400;
+            font-size: 24px;
+            color: #232323;
+            margin-bottom: 40px;
+        }
+        
+        .closing-logo {
+            width: 120px;
+            height: auto;
+            margin: 0 auto;
+        }
+        
+        .closing-logo svg {
+            width: 100%;
+            height: auto;
+        }
+        
+        .closing-logo svg .cls-1 {
+            fill: #232323 !important;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 40px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+            
+            .logo-header {
+                width: 160px;
+            }
+            
+            .closing-logo {
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- LOGO HEADER - FONDO OSCURO -->
+        <div class="logo-container">
+            <div class="logo-header">
+                <svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1851.54 614.95">
+                    <defs>
+                        <style>.cls-1 { fill: #ffffff; }</style>
+                    </defs>
+                    <g>
+                        <path class="cls-1" d="M321.24,291.11l-29.44-194.68h13.22c5.18,0,10.11,2.19,13.58,6.03l53.31,96.66h-16.36l-34.31,91.98Z"/>
+                        <path class="cls-1" d="M309.33,295.11l-158.48-116.84,9.35-9.35c3.66-3.66,8.7-5.6,13.87-5.34l106.05,30.65-11.57,11.57,40.78,89.3Z"/>
+                        <path class="cls-1" d="M303.74,306.35l-194.68,29.44v-13.22c0-5.18,2.19-10.11,6.03-13.58l96.66-53.31v16.36s91.98,34.31,91.98,34.31Z"/>
+                        <path class="cls-1" d="M307.74,318.25l-116.84,158.48-9.35-9.35c-3.66-3.66-5.6-8.7-5.34-13.87l30.65-106.05,11.57,11.57,89.3-40.78Z"/>
+                        <path class="cls-1" d="M318.98,323.84l29.44,194.68h-13.22c-5.18,0-10.11-2.19-13.58-6.03l-53.31-96.66h16.36s34.31-91.98,34.31-91.98Z"/>
+                        <path class="cls-1" d="M330.88,319.84l158.48,116.84-9.35,9.35c-3.66,3.66-8.7,5.6-13.87,5.34l-106.05-30.65,11.57-11.57-40.78-89.3Z"/>
+                        <path class="cls-1" d="M336.47,308.6l194.68-29.44v13.22c0,5.18-2.19,10.11-6.03,13.58l-96.66,53.31v-16.36s-91.98-34.31-91.98-34.31Z"/>
+                        <path class="cls-1" d="M332.48,296.7l116.84-158.48,9.35,9.35c3.66,3.66,5.6,8.7,5.34,13.87l-30.65,106.05-11.57-11.57-89.3,40.78Z"/>
+                    </g>
+                    <g>
+                        <path class="cls-1" d="M748.14,202.15l-57.37,185.92h-5.24l-56.73-185.92h-38.54l64.14,203.5h66.29l66.6-203.5h-39.15Z"/>
+                        <path class="cls-1" d="M843.87,369.57v-49.63h101.22v-36.08h-101.22v-45.64h107.07v-36.06h-144.38v203.5h145.61v-36.08h-108.3Z"/>
+                        <path class="cls-1" d="M1408.09,369.57v-49.63h101.22v-36.08h-101.22v-45.64h107.07v-36.06h-144.38v203.5h145.61v-36.08h-108.3Z"/>
+                        <path class="cls-1" d="M1101.77,315.93v-2.48c20.37-3.68,42.24-15.72,42.24-47.79,0-39.15-29.6-63.51-70-63.51h-92.4v203.5h37.31v-72.45h76.68c5.85,0,7.72,1.84,7.72,6.47l1.84,65.99h37.62l-1.84-59.52c-.92-23.13-19.12-30.21-39.17-30.21ZM1077.1,297.12h-58.18v-58.91h58.18c16.66,0,29.6,15.13,29.6,32.38,0,16.05-11.4,26.53-29.6,26.53Z"/>
+                        <path class="cls-1" d="M1289.82,302.36v-3.09c22.51,0,47.18-9.87,47.18-43.17,0-35.14-22.82-53.95-63.2-53.95h-96.09v203.5h101.32c40.69,0,67.83-16.97,67.52-56.12-.31-43.17-33.91-47.18-56.74-47.18ZM1214.71,238.21h58.77c20.96,0,25.89,8.64,25.89,23.43,0,13.57-6.16,20.37-23.43,20.37h-61.23v-43.8ZM1275.94,369.57h-61.23v-51.8h61.23c20.34,0,33.3,7.1,33.3,25.3,0,17.25-9.25,26.5-33.3,26.5Z"/>
+                        <path class="cls-1" d="M1693.58,202.15v190.86h-3.68l-72.78-190.86h-69.67v203.5h37.29v-187.17h4.32l67.54,187.17h74.6v-203.5h-37.62Z"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- SECCIÓN 1: PRIMER IMPACTO -->
+        <section class="section section-white section-1">
+            <div class="impact-content">
+                <p style="font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 18px; color: #ffffff; margin-bottom: 10px;">One pager nuevo formato Verben</p>
+                <h1 style="font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 48px; color: #5AFFC8; margin-bottom: 10px; line-height: 1.1;">CTV Home Screen</h1>
+                <h2 style="font-family: 'Prompt', sans-serif; font-weight: 300; font-size: 24px; color: #ffffff; margin-bottom: 30px;">El anuncio que no interrumpe</h2>
+                <p style="font-size: 16px; color: #ffffff; margin-bottom: 20px;">En el momento más relevante de la experiencia del usuario, CTV Home Screen llega a audiencias premium con máxima receptividad. Los resultados hablan solos:</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">80%</div>
+                    <div class="stat-text">de los usuarios dicen que los anuncios en homescreen mejoran la percepción de marca</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">71%</div>
+                    <div class="stat-text">quieren saber más sobre la marca después de la exposición</div>
+                </div>
+            </div>
+            
+            <p class="small-text"><strong>FUENTE:</strong> TitanOS Brand Perception Study (2024-2025) - Samsung Ads Research - LG Ads Research</p>
+        </section>
+        
+        <!-- SECCIÓN 2: FORMATO PREMIUM -->
+        <section class="section section-2">
+            <div class="section-2-header">
+                <h2>Formato Premium. Resultados Premium.</h2>
+            </div>
+            
+            <div class="grid-3">
+                <!-- Card 1: Relevancia -->
+                <div class="card-premium">
+                    <h3>Relevancia a Escala</h3>
+                    <img src="imagen-1-relevancia.png" alt="Relevancia a Escala" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 20px;">
+                    <div class="card-content">
+                        <p style="font-size: 13px;"><strong>20MM</strong></p>
+                        <p style="font-size: 13px;">Smart TVs Philips activas en Argentina, Brasil, Chile y Perú</p>
+                        <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 15px 0;">
+                        <p style="font-size: 13px;"><strong>60MM</strong></p>
+                        <p style="font-size: 13px;">Audiencia potencial mensual</p>
+                    </div>
+                </div>
+                
+                <!-- Card 2: Formato Premium -->
+                <div class="card-premium">
+                    <h3>Formato Inigualable</h3>
+                    <img src="imagen_2-_formato.png" alt="Formato Inigualable" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 20px;">
+                    <div class="card-content">
+                        <ul>
+                            <li>Primer Impacto: Pantalla principal</li>
+                            <li>Video Autoplay o Display flexible</li>
+                            <li>Sonido activado (máxima atención)</li>
+                            <li>No skippable (garantizado)</li>
+                            <li>100% Visible antes del contenido</li>
+                            <li>88% de nivel de atención</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Card 3: Alcance Incremental -->
+                <div class="card-premium">
+                    <h3>Alcance Incremental</h3>
+                    <img src="imagen_3_-_alcance.png" alt="Alcance Incremental" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 20px;">
+                    <div class="card-content">
+                        <p style="font-size: 13px;"><strong>47%</strong></p>
+                        <p style="font-size: 13px;">de alcance complementario a TV Lineal</p>
+                        <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 15px 0;">
+                        <p style="font-size: 13px;"><strong>87%</strong></p>
+                        <p style="font-size: 13px;">co-viewing (amigos y familia reunida)</p>
+                        <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 15px 0;">
+                        <p style="font-size: 13px;"><strong>3</strong></p>
+                        <p style="font-size: 13px;">personas promedio por TV</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN 3: COMPARATIVA -->
+        <section class="section section-3">
+            <h2>Dónde Apareces Importa. Cuándo Apareces Importa Más.</h2>
+            
+            <div class="comparison">
+                <!-- CTV Home Screen -->
+                <div class="comparison-block comparison-block-positive">
+                    <h3>Home Screen - CTV</h3>
+                    
+                    <div class="stat-box">
+                        88% FRENTE AL TV<br>
+                        <span style="font-size: 13px; font-weight: 400;">Atención enfocada</span>
+                    </div>
+                    
+                    <div class="stat-box">
+                        87% CO-VIEWING<br>
+                        <span style="font-size: 13px; font-weight: 400;">Experiencia compartida</span>
+                    </div>
+                    
+                    <p style="font-size: 13px; margin: 15px 0; font-weight: 600;">Pantalla principal (aún no han usado otra pantalla)</p>
+                    
+                    <h4 style="font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 14px; margin-top: 20px; margin-bottom: 10px; text-transform: uppercase;">100% Enfoque en la Pantalla Grande</h4>
+                    <ul class="list-positive">
+                        <li>Cero saturación y competencia</li>
+                        <li>Pantalla completa + sonido activado</li>
+                        <li>No hubo anuncio antes</li>
+                    </ul>
+                    
+                    <div class="mental-state">
+                        <strong style="color: #5AFFC8;">ESTADO MENTAL:</strong><br>
+                        ✓ Receptividad máxima<br>
+                        ✓ Atención completa<br>
+                        ✓ Modo "activo"
+                    </div>
+                </div>
+                
+                <!-- TV Linear -->
+                <div class="comparison-block comparison-block-negative">
+                    <h3>Break - TV Linear</h3>
+                    
+                    <p style="font-size: 14px; font-weight: 600; margin-bottom: 15px;">El 68% se aleja del TV</p>
+                    
+                    <ul class="list-positive">
+                        <li>34% va al baño</li>
+                        <li>22% va a la cocina (buscar snacks)</li>
+                        <li>28% toma su teléfono (Instagram/WhatsApp)</li>
+                        <li>16% se va a conversar</li>
+                    </ul>
+                    
+                    <hr style="border: none; border-top: 1px solid #d0d0d0; margin: 20px 0;">
+                    
+                    <p style="font-size: 14px; font-weight: 600; margin: 15px 0;">Del 32% que se queda:</p>
+                    
+                    <ul class="list-positive">
+                        <li>89% está en su teléfono (segunda pantalla)</li>
+                        <li>8% conversando</li>
+                        <li>Solo 3% prestando atención real</li>
+                    </ul>
+                    
+                    <div class="mental-state">
+                        <strong style="color: #999999;">ESTADO MENTAL:</strong><br>
+                        ✗ Saturado (demasiados anuncios)<br>
+                        ✗ Desconectado (quiere volver al contenido)
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN 4: DEMO TÉCNICO -->
+        <section class="section section-4">
+            <h1>Cómo Funciona CTV Home Screen</h1>
+            <p>El anuncio aparece de manera nativa en la pantalla de inicio del Smart TV, integrándose naturalmente en el momento de máxima atención. Usuarios con receptividad genuina, sin interrupciones bruscas, con sonido activado y 100% de visibilidad garantizada.</p>
+            
+            <div class="video-container">
+                <video controls playsinline style="background: #000;">
+                    <source src="Verben_CTV_Homescreen.mp4" type="video/mp4">
+                    Tu navegador no soporta video HTML5. Descarga el archivo de video para verlo.
+                </video>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN 5: CTA -->
+        <section class="section section-5">
+            <p class="cta-main">Compra por CPM | Video y Display</p>
+            <p class="cta-secondary">No aplican segmentaciones de categoría</p>
+        </section>
+        
+        <!-- CIERRE -->
+        <section class="section section-closing">
+            <p class="closing-text">Sigamos construyendo juntos</p>
+            <div class="closing-logo">
+                <svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1851.54 614.95">
+                    <defs>
+                        <style>.cls-1 { fill: #232323; }</style>
+                    </defs>
+                    <g>
+                        <path class="cls-1" d="M321.24,291.11l-29.44-194.68h13.22c5.18,0,10.11,2.19,13.58,6.03l53.31,96.66h-16.36l-34.31,91.98Z"/>
+                        <path class="cls-1" d="M309.33,295.11l-158.48-116.84,9.35-9.35c3.66-3.66,8.7-5.6,13.87-5.34l106.05,30.65-11.57,11.57,40.78,89.3Z"/>
+                        <path class="cls-1" d="M303.74,306.35l-194.68,29.44v-13.22c0-5.18,2.19-10.11,6.03-13.58l96.66-53.31v16.36s91.98,34.31,91.98,34.31Z"/>
+                        <path class="cls-1" d="M307.74,318.25l-116.84,158.48-9.35-9.35c-3.66-3.66-5.6-8.7-5.34-13.87l30.65-106.05,11.57,11.57,89.3-40.78Z"/>
+                        <path class="cls-1" d="M318.98,323.84l29.44,194.68h-13.22c-5.18,0-10.11-2.19-13.58-6.03l-53.31-96.66h16.36s34.31-91.98,34.31-91.98Z"/>
+                        <path class="cls-1" d="M330.88,319.84l158.48,116.84-9.35,9.35c-3.66,3.66-8.7,5.6-13.87,5.34l-106.05-30.65,11.57-11.57-40.78-89.3Z"/>
+                        <path class="cls-1" d="M336.47,308.6l194.68-29.44v13.22c0,5.18-2.19,10.11-6.03,13.58l-96.66,53.31v-16.36s-91.98-34.31-91.98-34.31Z"/>
+                        <path class="cls-1" d="M332.48,296.7l116.84-158.48,9.35,9.35c3.66,3.66,5.6,8.7,5.34,13.87l-30.65,106.05-11.57-11.57-89.3,40.78Z"/>
+                    </g>
+                    <g>
+                        <path class="cls-1" d="M748.14,202.15l-57.37,185.92h-5.24l-56.73-185.92h-38.54l64.14,203.5h66.29l66.6-203.5h-39.15Z"/>
+                        <path class="cls-1" d="M843.87,369.57v-49.63h101.22v-36.08h-101.22v-45.64h107.07v-36.06h-144.38v203.5h145.61v-36.08h-108.3Z"/>
+                        <path class="cls-1" d="M1408.09,369.57v-49.63h101.22v-36.08h-101.22v-45.64h107.07v-36.06h-144.38v203.5h145.61v-36.08h-108.3Z"/>
+                        <path class="cls-1" d="M1101.77,315.93v-2.48c20.37-3.68,42.24-15.72,42.24-47.79,0-39.15-29.6-63.51-70-63.51h-92.4v203.5h37.31v-72.45h76.68c5.85,0,7.72,1.84,7.72,6.47l1.84,65.99h37.62l-1.84-59.52c-.92-23.13-19.12-30.21-39.17-30.21ZM1077.1,297.12h-58.18v-58.91h58.18c16.66,0,29.6,15.13,29.6,32.38,0,16.05-11.4,26.53-29.6,26.53Z"/>
+                        <path class="cls-1" d="M1289.82,302.36v-3.09c22.51,0,47.18-9.87,47.18-43.17,0-35.14-22.82-53.95-63.2-53.95h-96.09v203.5h101.32c40.69,0,67.83-16.97,67.52-56.12-.31-43.17-33.91-47.18-56.74-47.18ZM1214.71,238.21h58.77c20.96,0,25.89,8.64,25.89,23.43,0,13.57-6.16,20.37-23.43,20.37h-61.23v-43.8ZM1275.94,369.57h-61.23v-51.8h61.23c20.34,0,33.3,7.1,33.3,25.3,0,17.25-9.25,26.5-33.3,26.5Z"/>
+                        <path class="cls-1" d="M1693.58,202.15v190.86h-3.68l-72.78-190.86h-69.67v203.5h37.29v-187.17h4.32l67.54,187.17h74.6v-203.5h-37.62Z"/>
+                    </g>
+                </svg>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
